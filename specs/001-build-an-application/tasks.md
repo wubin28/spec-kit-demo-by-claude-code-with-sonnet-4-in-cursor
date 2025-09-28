@@ -12,24 +12,24 @@
 - Paths shown below assume single project structure per plan.md
 
 ## Phase 3.1: Setup
-- [ ] T001 Create project structure with directories: src/components/, src/models/, src/services/, src/utils/, public/, tests/unit/, tests/integration/, tests/e2e/, database/
-- [ ] T002 Initialize Vite project with dependencies: vite, vitest, playwright, sql.js
-- [ ] T003 [P] Configure ESLint and Prettier for code quality standards
-- [ ] T004 [P] Create database/schema.sql with albums, photos, and user_preferences tables per data-model.md
-- [ ] T005 [P] Configure Vitest test environment with SQLite and DOM testing utilities
+- [x] T001 Create project structure with directories: src/components/, src/models/, src/services/, src/utils/, public/, tests/unit/, tests/integration/, tests/e2e/, database/
+- [x] T002 Initialize Vite project with dependencies: vite, vitest, playwright, sql.js
+- [x] T003 [P] Configure ESLint and Prettier for code quality standards
+- [x] T004 [P] Create database/schema.sql with albums, photos, and user_preferences tables per data-model.md
+- [x] T005 [P] Configure Vitest test environment with SQLite and DOM testing utilities
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T006 [P] Contract test GET /albums in tests/unit/test_album_service_get_all.js
-- [ ] T007 [P] Contract test POST /albums in tests/unit/test_album_service_create.js
-- [ ] T008 [P] Contract test PUT /albums/{id} in tests/unit/test_album_service_update.js
-- [ ] T009 [P] Contract test DELETE /albums/{id} in tests/unit/test_album_service_delete.js
-- [ ] T010 [P] Contract test POST /albums/reorder in tests/unit/test_album_service_reorder.js
-- [ ] T011 [P] Contract test GET /albums/{id}/photos in tests/unit/test_photo_service_get_photos.js
-- [ ] T012 [P] Contract test POST /albums/{id}/photos in tests/unit/test_photo_service_add_photo.js
-- [ ] T013 [P] Contract test DELETE /photos/{id} in tests/unit/test_photo_service_remove_photo.js
-- [ ] T014 [P] Contract test POST /albums/{id}/photos/reorder in tests/unit/test_photo_service_reorder.js
-- [ ] T015 [P] Contract test GET /photos/{id}/thumbnail in tests/unit/test_photo_service_thumbnail.js
+- [x] T006 [P] Contract test GET /albums in tests/unit/test_album_service_get_all.js
+- [x] T007 [P] Contract test POST /albums in tests/unit/test_album_service_create.js
+- [x] T008 [P] Contract test PUT /albums/{id} in tests/unit/test_album_service_update.js
+- [x] T009 [P] Contract test DELETE /albums/{id} in tests/unit/test_album_service_delete.js
+- [x] T010 [P] Contract test POST /albums/reorder in tests/unit/test_album_service_reorder.js
+- [x] T011 [P] Contract test GET /albums/{id}/photos in tests/unit/test_photo_service_get_photos.js
+- [x] T012 [P] Contract test POST /albums/{id}/photos in tests/unit/test_photo_service_add_photo.js
+- [x] T013 [P] Contract test DELETE /photos/{id} in tests/unit/test_photo_service_remove_photo.js
+- [x] T014 [P] Contract test POST /albums/{id}/photos/reorder in tests/unit/test_photo_service_reorder.js
+- [x] T015 [P] Contract test GET /photos/{id}/thumbnail in tests/unit/test_photo_service_thumbnail.js
 
 ## Phase 3.3: Core Models (ONLY after tests are failing)
 - [ ] T016 [P] Album model class in src/models/Album.js with validation per data-model.md

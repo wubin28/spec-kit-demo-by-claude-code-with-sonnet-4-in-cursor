@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Album Organizer</title>
+    <meta name="description" content="Organize your photos in date-grouped albums with drag-and-drop functionality">
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/albums.css">
+    <link rel="stylesheet" href="/styles/photos.css">
+    <link rel="stylesheet" href="/styles/modals.css">
+    <link rel="stylesheet" href="/styles/dragdrop.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/accessibility.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <h1>Photo Album Organizer</h1>
+            <nav class="app-nav">
+                <button id="new-album-btn" class="btn btn-primary">New Album</button>
+                <button id="settings-btn" class="btn btn-secondary">Settings</button>
+            </nav>
+        </header>
+
+        <main class="app-main">
+            <div id="album-grid" class="album-grid">
+                <!-- Albums will be dynamically loaded here -->
+            </div>
+
+            <div id="photo-view" class="photo-view" style="display: none;">
+                <div class="photo-view-header">
+                    <button id="back-to-albums" class="btn btn-secondary">← Back to Albums</button>
+                    <h2 id="album-title"></h2>
+                    <button id="add-photos-btn" class="btn btn-primary">Add Photos</button>
+                </div>
+                <div id="photo-grid" class="photo-grid">
+                    <!-- Photos will be dynamically loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal containers -->
+        <div id="album-modal" class="modal" style="display: none;">
+            <!-- Album creation/editing modal -->
+        </div>
+
+        <div id="photo-modal" class="modal" style="display: none;">
+            <!-- Full-size photo viewing modal -->
+        </div>
+
+        <div id="settings-modal" class="modal" style="display: none;">
+            <!-- Settings modal -->
+        </div>
+
+        <!-- Loading and error states -->
+        <div id="loading-spinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <div id="error-message" class="error-message" style="display: none;">
+            <p class="error-text"></p>
+            <button class="btn btn-secondary dismiss-error">Dismiss</button>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

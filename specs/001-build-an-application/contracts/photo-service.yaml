@@ -1,0 +1,261 @@
+openapi: 3.0.3
+info:
+  title: Photo Service API
+  description: Local service API for photo management within albums
+  version: 1.0.0
+
+paths:
+  /albums/{albumId}/photos:
+    get:
+      summary: Get photos in album
+      operationId: getPhotosInAlbum
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: List of photos in album
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotosResponse'
+        '404':
+          description: Album not found
+
+    post:
+      summary: Add photo to album
+      operationId: addPhotoToAlbum
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddPhotoRequest'
+      responses:
+        '201':
+          description: Photo added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+        '400':
+          description: Invalid photo file or data
+        '413':
+          description: File too large
+        '415':
+          description: Unsupported file type
+
+  /photos/{photoId}:
+    get:
+      summary: Get photo by ID
+      operationId: getPhotoById
+      parameters:
+        - name: photoId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Photo details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+        '404':
+          description: Photo not found
+
+    delete:
+      summary: Remove photo from album
+      operationId: removePhotoFromAlbum
+      parameters:
+        - name: photoId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Photo removed successfully
+        '404':
+          description: Photo not found
+
+  /albums/{albumId}/photos/reorder:
+    post:
+      summary: Reorder photos within album
+      operationId: reorderPhotosInAlbum
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderPhotosRequest'
+      responses:
+        '200':
+          description: Photos reordered successfully
+        '400':
+          description: Invalid reorder data
+        '404':
+          description: Album not found
+
+  /photos/{photoId}/thumbnail:
+    get:
+      summary: Get photo thumbnail
+      operationId: getPhotoThumbnail
+      parameters:
+        - name: photoId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: size
+          in: query
+          schema:
+            type: string
+            enum: [small, medium, large]
+            default: medium
+      responses:
+        '200':
+          description: Thumbnail image
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Photo not found
+
+components:
+  schemas:
+    Photo:
+      type: object
+      required:
+        - id
+        - filename
+        - filepath
+        - fileSize
+        - mimeType
+        - width
+        - height
+        - dateAdded
+        - albumId
+        - displayOrder
+      properties:
+        id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+          maxLength: 255
+        filepath:
+          type: string
+        fileSize:
+          type: integer
+          minimum: 1
+          maximum: 52428800  # 50MB
+        mimeType:
+          type: string
+          enum:
+            - image/jpeg
+            - image/png
+            - image/webp
+            - image/heic
+            - image/gif
+        width:
+          type: integer
+          minimum: 1
+        height:
+          type: integer
+          minimum: 1
+        dateAdded:
+          type: string
+          format: date-time
+        dateTaken:
+          type: string
+          format: date-time
+          nullable: true
+        albumId:
+          type: string
+          format: uuid
+        displayOrder:
+          type: integer
+          minimum: 0
+
+    PhotosResponse:
+      type: object
+      required:
+        - photos
+        - total
+        - page
+        - limit
+      properties:
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+
+    AddPhotoRequest:
+      type: object
+      required:
+        - file
+      properties:
+        file:
+          type: string
+          format: binary
+        filename:
+          type: string
+          maxLength: 255
+
+    ReorderPhotosRequest:
+      type: object
+      required:
+        - photoIds
+      properties:
+        photoIds:
+          type: array
+          items:
+            type: string
+            format: uuid

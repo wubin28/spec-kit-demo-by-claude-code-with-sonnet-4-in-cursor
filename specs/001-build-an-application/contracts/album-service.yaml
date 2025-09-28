@@ -1,0 +1,216 @@
+openapi: 3.0.3
+info:
+  title: Album Service API
+  description: Local service API for photo album management
+  version: 1.0.0
+
+paths:
+  /albums:
+    get:
+      summary: Get all albums
+      operationId: getAllAlbums
+      responses:
+        '200':
+          description: List of albums
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Album'
+
+    post:
+      summary: Create new album
+      operationId: createAlbum
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAlbumRequest'
+      responses:
+        '201':
+          description: Album created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Album'
+        '400':
+          description: Invalid album data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Album with date already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /albums/{albumId}:
+    get:
+      summary: Get album by ID
+      operationId: getAlbumById
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Album details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Album'
+        '404':
+          description: Album not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      summary: Update album
+      operationId: updateAlbum
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAlbumRequest'
+      responses:
+        '200':
+          description: Album updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Album'
+        '400':
+          description: Invalid update data
+        '404':
+          description: Album not found
+
+    delete:
+      summary: Delete album
+      operationId: deleteAlbum
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Album deleted successfully
+        '404':
+          description: Album not found
+
+  /albums/reorder:
+    post:
+      summary: Reorder albums after drag and drop
+      operationId: reorderAlbums
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+      responses:
+        '200':
+          description: Albums reordered successfully
+        '400':
+          description: Invalid reorder data
+
+components:
+  schemas:
+    Album:
+      type: object
+      required:
+        - id
+        - title
+        - date
+        - createdAt
+        - updatedAt
+        - displayOrder
+        - photoCount
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        date:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        displayOrder:
+          type: integer
+          minimum: 0
+        photoCount:
+          type: integer
+          minimum: 0
+
+    CreateAlbumRequest:
+      type: object
+      required:
+        - title
+        - date
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        date:
+          type: string
+          format: date
+
+    UpdateAlbumRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        date:
+          type: string
+          format: date
+
+    ReorderRequest:
+      type: object
+      required:
+        - albumIds
+      properties:
+        albumIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        code:
+          type: string
